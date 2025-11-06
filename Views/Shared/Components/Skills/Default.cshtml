@@ -1,0 +1,25 @@
+@model List<SkillCategory>
+
+<div class="sectionskills" id="sectionskills">
+    <div class="container-fluid  container-md">
+        <h2 class="text-center fw-bold " style="margin-top: 2rem;">PROFESSIONAL SKILLS
+        </h2>
+
+        <div class="box">
+            @foreach (var category in Model)
+            {
+                <div class="mb-5 tex">
+                    <h4 class="fw-bold mt-5">@category.CategoryName</h4>
+                    <div class="d-flex flex-wrap gap-3 mt-2">
+                        @foreach (var skill in category.Skills)
+                        {
+                            <div class="skill-box">@skill.SkillName</div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+
+    </div>
+</div>

@@ -1,0 +1,37 @@
+@model List<ProjectListModel>
+@{
+    Layout = "_AdminLayout";
+}
+<div class="card-body">
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped mb-0">
+            <thead class="table-secondary">
+                <tr>
+                    <th>Id</th>
+                    <th>Kategori Adı</th>
+
+                    <th style="width: 90px;" class="text-center">Sil</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var kt in Model)
+                {
+                    <tr>
+                        <td>@kt.Id</td>
+                        <td>@kt.ProjeAd</td>
+
+                        <td class="d-flex justify-content-center">
+                            <a asp-action="Delete" asp-controller="Account" asp-route-id="@kt.Id"
+                                class="btn btn-danger btn-sm">
+                                <i class="fa-solid fa-right-long"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+
+
+
+            </tbody>
+        </table>
+    </div>
+</div>

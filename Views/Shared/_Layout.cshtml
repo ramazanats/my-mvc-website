@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Ramazan Ateş</title>
+    <link rel="stylesheet" href="~/css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+
+</head>
+
+<body>
+
+    @await Html.PartialAsync("Partials/_NavbarPartial");
+    @await Html.PartialAsync("Partials/_TopbarPartial");
+    @await Html.PartialAsync("Partials/_NavigatebarPartial");
+
+
+    <main>
+
+        @RenderBody()
+
+    </main>
+    @await Html.PartialAsync("Partials/_FooterPartial");
+    <!-- Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("contactForm");
+
+            form.addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const Receptor = document.getElementById("email").value.trim();
+                const Subject = document.getElementById("subject").value.trim();
+                const Body = document.getElementById("message").value.trim();
+
+                if (!Receptor || !Subject || !Body) {
+                    alert("Lütfen tüm alanları doldur!");
+                    return;
+                }
+
+                try {
+                    const response = await fetch("https://backendmail-rpms.onrender.com/api/emails/send", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ receptor: Receptor, subject: Subject, body: Body })
+                    });
+
+                    if (!response.ok) {
+                        // Sadece text veya json al, ikisini birden alma
+                        const errorText = await response.text();
+                        throw new Error(errorText || "Bilinmeyen hata oluştu");
+                    }
+                    alert("Email başarıyla gönderildi!");
+                    form.reset();
+                }
+
+                catch (err) {
+                    console.error("Fetch error:", err);
+                    alert("Beklenmeyen hata oluştu: " + err.message);
+                }
+            });
+        });
+    </script>
+    <script>
+        window.addEventListener("scroll", function () {
+            const navbar = document.querySelector("nav.navbar");
+            if (window.scrollY > 80) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+    </script>
+    <!-- 
+ <footer>
+      <section id="contact" class="bg-light">
+        <div class="card ">
+        </div>
+        <div class="footer">
+          <div class="container">
+            <div class="row p-5">
+              <div class="col-6 p-3 border-end">
+                <form id="contactForm">
+                  <input type="email" id="email" required>
+                  <input type="text" id="subject" required>
+                  <input type="text" id="message" required>
+                  <button type="submit">Send</button>
+                </form>
+              </div>
+              <div class="col-6 p-3 ">
+                <div class="footer-text">  <h3 class="mb-0 ">Ramazan Ateş</h3>
+                  <p>Computer Engineer</p>
+  
+                  <div class="phone">
+                    <h6 class="mb-0 fw-semibold">Phone:</h6>
+                    <p>+900000000</p>
+                  </div>
+                  <div class="email">
+                    <h6 class="mb-0 fw-semibold">Email:</h6>
+                    <p>rmzxxxxx@gmail.com</p>
+                  </div></div>
+                
+                  <div class="row ">
+                    <div class="col-12 social-footer border-top">
+                      <a href=""><i class="fa-brands fa-linkedin-in"></i></i></a>
+                      <a href=""><i class="fa-brands fa-facebook-f"></i></a>
+                      <a href=""><i class="fa-brands fa-instagram"></i></a>
+                      <a href=""><i class="fa-solid fa-x"></i></a>            </div>
+                </div>
+                  </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </footer> -->
+    <script src="https://cdn.jsdelivr.net/npm/@@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+
+</body>
+<!-- <script>
+document.getElementById("contactForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const Receptor = document.getElementById("email").value;
+    const Subject = document.getElementById("subject").value;
+    const Body = document.getElementById("message").value;
+
+    const apiUrl = "http://localhost:5264/api/emails/send";
+
+    try {
+        const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ Receptor, Subject, Body }) // Büyük harflerle
+        });
+
+        if (response.ok) {
+            alert("Email başarıyla gönderildi!");
+            document.getElementById("contactForm").reset();
+        } else {
+            const errorText = await response.text();
+            alert("Hata: " + errorText);
+        }
+    } catch (error) {
+        alert("Beklenmeyen hata oluştu: " + error);
+    }
+});
+</script> -->
+
+
+</html>

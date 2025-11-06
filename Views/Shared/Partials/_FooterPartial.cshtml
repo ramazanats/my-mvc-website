@@ -1,0 +1,52 @@
+<footer id="contactmenu">
+    <section id="contact" class="bg-light">
+        <div class="container">
+            <div class="row p-5">
+                <div class="col-md-6 p-3 border-end ">
+                    <form asp-controller="Contact" asp-action="Send" method="post">
+                        <div class="form-group">
+                            <div class="row">
+                                <h4 class="mb-4">İletişim</h4>
+                                <div class="col-md-6 mb-3">
+                                    <input class="form-control mb-2" type="email" name="email" placeholder="Mail adresi"
+                                        required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input class="form-control mb-2" type="text" name="name" placeholder="Ad Soyad"
+                                        required>
+                                </div>
+                            </div>
+
+                            <textarea class="form-control mb-3" name="message" placeholder="Mesaj" required></textarea>
+                            <button class="btn btn-dark btn-block w-100" type="submit">Gönder</button>
+                        </div>
+                    </form>
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success mt-3">@TempData["Success"]</div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger mt-3">@TempData["Error"]</div>
+                    }
+                    <hr>
+                </div>
+                <div class="col-6 p-3">
+                    <div class="footer-text">
+                        <h3 class="mb-0">Ramazan Ateş</h3>
+                        <p>Computer Engineer</p>
+                        <div class="phone">
+                            <h6 class="mb-0 fw-semibold">Phone:</h6>
+                            <p></p>
+                        </div>
+                        <div class="email">
+                            <h6 class="mb-0 fw-semibold">Email:</h6>
+                            <p>rmz.ats.42@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</footer>

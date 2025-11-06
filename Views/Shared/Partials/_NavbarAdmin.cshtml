@@ -1,0 +1,58 @@
+<nav class="navbar bg-dark border-bottom border-body navbar-expand-lg" data-bs-theme="dark">
+    <div class="container">
+        <a href="/Account/Create" class="navbar-brand">Admin</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a asp-controller="Home" asp-action="Index" class="nav-link">Anasayfa</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-action="Create" class="nav-link">Proje Ekle</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-action="List" class="nav-link">Proje Liste</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-action="SkillAdd" asp-controller="Account" class="nav-link">Skill Ekle</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-action="SkillList" asp-controller="Account" class="nav-link">Skill Listesi</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-action="CategoryList" asp-controller="Account" class="nav-link">Kategori Listesi</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-action="CategoryCreate" asp-controller="Account" class="nav-link">Kategori Ekle</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav mb-2 mb-lg-0">
+                @if (Context.Session.GetString("Username") != null)
+                {
+                    <!-- Kullanıcı login olmuşsa -->
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            @Context.Session.GetString("Username")
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a href="/Account/Quite" class="dropdown-item">Çıkış</a>
+                            </li>
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <!-- Kullanıcı login değilse -->
+                    <li class="nav-item">
+                        <a href="/Account/Login" class="nav-link">Giriş</a>
+                    </li>
+                }
+            </ul>
+        </div>
+
+    </div>
+</nav>

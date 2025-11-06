@@ -1,0 +1,35 @@
+@model List<Project>
+<div class="sectionproject mb-5  " id="sectionproject" style="margin-top: 5rem;">
+    <h1 class="text-center mb-5">PROJECTS</h1>
+    <div class="container mt-3">
+        <div class="row g-3 ">
+
+            <div class="row justify-content-center g-5 mt-5">
+                @foreach (var project in Model)
+                {
+                    <div class="col-md-6 text-center">
+                        <a class="d-block mb-2 project-link border-bottom" data-bs-toggle="collapse"
+                            href="#@project.ProjectId">
+                            <h5 class="font-monospace">@project.ProjeAd</h5>
+                        </a>
+                        <div class="collapse" id="@project.ProjectId">
+                            <div class="card card-body">
+                                <p>@project.ProjeAciklama</p>
+                                @if (!string.IsNullOrEmpty(project.ProjeLink))
+                                {
+                                    <a href="@project.ProjeLink" target="_blank" class="button text-decoration-none">
+                                        Github <i class="fa-brands fa-github"></i>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+
+        </div>
+    </div>
+
+
+</div>
